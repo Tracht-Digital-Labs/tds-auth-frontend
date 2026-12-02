@@ -6,6 +6,7 @@ import {
   errorBounceScript,
   offscreenAnimationScript,
   pageTransitionOptIn,
+  splashScript,
   themeBootstrapScript,
 } from "@tracht-digital-labs/tds-shared/astro";
 import "@fontsource/lato/400.css";
@@ -83,6 +84,8 @@ const { title, description = site.description, variant = "login" } = Astro.props
         `set:html`, and the value is a raw function body: an Astro inline script
         must never be wrapped in a template literal (it ships the backticks). */}
     <script is:inline set:html={themeBootstrapScript} />
+    {/* First-load splash, once per tab session (tds-shared splashScript, 2026-12-02). */}
+    <script is:inline set:html={splashScript} />
     {/* Errors shake: a refused field, an alert appearing, the button that sent it (tds-shared). */}
     <script is:inline set:html={errorBounceScript} />
     {/* Endless animations rest while they are off screen (tds-shared >= 0.54). */}
