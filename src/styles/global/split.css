@@ -7,7 +7,7 @@
   .auth-panel {
     grid-row: 1;
     grid-column: 1;
-    padding: 3rem;
+    padding: 3rem 3rem calc(4.5rem + var(--tds-bottom-lane, 0px));
     /* `.tds-wash` isolates the panel, and the artwork comes later in the DOM,
        so without a z-index it paints over a field's error tip that reaches
        across into it. */
