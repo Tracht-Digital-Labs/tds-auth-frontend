@@ -20,11 +20,16 @@
   background: var(--color-paper);
 }
 
+/* The bottom padding keeps the form clear of the fixed legal row
+   (`.auth-legal`: 1rem above the edge, a 1.5rem row) and of the cookie
+   notice under it (`--tds-bottom-lane`). Without it the form, a quarter
+   larger on Full HD (tds-shared scale, 2026-12-03), ran under the row while
+   the notice was open. A taller form makes the page scroll instead. */
 .auth-panel {
   grid-row: 2;
   display: grid;
   place-items: center;
-  padding: 2rem 1.5rem 3rem;
+  padding: 2rem 1.5rem calc(4.5rem + var(--tds-bottom-lane, 0px));
 }
 
 .auth-panel__inner {
