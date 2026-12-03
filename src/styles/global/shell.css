@@ -57,8 +57,8 @@
    the cookie notice under the fixed legal row fit the window's height: the
    form is ~35em tall, the panel adds 7.5em, the notice up to ~5.5em, so
    `100dvh / 50` leaves room for all three. On a 1920×855 window that is
-   17px instead of 20px; on a full 1080px screen the 125% cap wins. Without
+   17px instead of 18px; on a full 1080px screen the 112.5% cap wins. Without
    it the larger form ran under Impressum/Datenschutz (2026-12-03). */
 html {
-  font-size: clamp(100%, min(100vw / 96, 100dvh / 50), 125%);
+  font-size: clamp(100%, min(50% + 100vw / 192, 100dvh / 50), 112.5%);
 }
