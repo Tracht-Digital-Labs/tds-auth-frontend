@@ -146,11 +146,13 @@ const { title, description = site.description, variant = "login" } = Astro.props
       buried, because withdrawing has to be as easy as giving (Art. 7 Abs. 3
       DSGVO).
     */}
-    <nav class="auth-legal" aria-label="Rechtliches">
-      <a href={legalLinks.impressum}>Impressum</a>
-      <a href={legalLinks.datenschutz}>Datenschutz</a>
-      <ConsentLink client:idle lang="de" />
-    </nav>
+    <footer>
+      <nav class="auth-legal" aria-label="Rechtliches">
+        <a href={legalLinks.impressum}>Impressum</a>
+        <a href={legalLinks.datenschutz}>Datenschutz</a>
+        <ConsentLink client:idle lang="de" />
+      </nav>
+    </footer>
 
     {/*
       `variant="panel"` is the wording, not a different mechanism: this surface

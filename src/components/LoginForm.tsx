@@ -65,7 +65,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   // Wrong credentials mark both fields invalid (red frame; the shared error
   // bounce shakes them as the flag turns on); typing in either clears it.
-  const { setError, edited, pill, invalid, tip } = useFormError();
+  const { setError, edited, pill, invalid, tip, errorId } = useFormError();
   const [remember, setRemember] = useState(false);
   // A toggle: one press shows the password, the next hides it again. It is
   // masked again on every submit, so a shown password never travels on into
@@ -226,12 +226,12 @@ export default function LoginForm() {
           watches for: the message shakes as it appears, together with the
           button that sent the form. It is cleared on every submit, so the same
           message failing twice appears (and shakes) again. */}
-      <ErrorPill message={pill} />
+      <ErrorPill message={pill} id={errorId} />
       {/* Every text field announces its keystrokes so the artwork island can
           answer them — see `artworkSignal.ts` for why this is an explicit call
           and not a listener over there. The signal carries no payload; the
           checkbox below deliberately does not send one. */}
-      <Field tip={tip("email")}>
+      <Field tip={tip("email")} errorId={errorId}>
         <label>
           E-Mail
           <input
@@ -243,7 +243,7 @@ export default function LoginForm() {
               edited("email");
               signalTyping();
             }}
-            aria-invalid={invalid("email")}
+            {...invalid("email")}
             autoComplete="username"
             autoFocus
             required
@@ -254,7 +254,7 @@ export default function LoginForm() {
           activation is skipped when the click target is interactive content,
           so pressing the eye does not also re-focus the input. The input stays
           the label's control because it is the first labelable descendant. */}
-      <Field tip={tip("password")}>
+      <Field tip={tip("password")} errorId={errorId}>
         <label>
           Passwort
           <span className="auth-password">
@@ -267,7 +267,7 @@ export default function LoginForm() {
                 edited("password");
                 signalTyping();
               }}
-              aria-invalid={invalid("password")}
+              {...invalid("password")}
               autoComplete="current-password"
               required
             />

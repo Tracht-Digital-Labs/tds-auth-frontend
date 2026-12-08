@@ -44,7 +44,7 @@ function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPw, setConfirmPw] = useState("");
-  const { setError, edited, pill, invalid, tip } = useFormError();
+  const { setError, edited, pill, invalid, tip, errorId } = useFormError();
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -113,8 +113,8 @@ function SignUp() {
 
   return (
     <form className="auth-form" onSubmit={submit}>
-      <ErrorPill message={pill} />
-      <Field tip={tip("name")}>
+      <ErrorPill message={pill} id={errorId} />
+      <Field tip={tip("name")} errorId={errorId}>
         <label>
           Name
           <input
@@ -126,7 +126,7 @@ function SignUp() {
               edited("name");
               signalTyping();
             }}
-            aria-invalid={invalid("name")}
+            {...invalid("name")}
             autoComplete="name"
             maxLength={120}
             autoFocus
@@ -134,7 +134,7 @@ function SignUp() {
           />
         </label>
       </Field>
-      <Field tip={tip("email")}>
+      <Field tip={tip("email")} errorId={errorId}>
         <label>
           E-Mail
           <input
@@ -146,13 +146,13 @@ function SignUp() {
               edited("email");
               signalTyping();
             }}
-            aria-invalid={invalid("email")}
+            {...invalid("email")}
             autoComplete="email"
             required
           />
         </label>
       </Field>
-      <Field tip={tip("password")}>
+      <Field tip={tip("password")} errorId={errorId}>
         <label>
           Passwort (mindestens {MIN_LEN} Zeichen)
           <input
@@ -164,14 +164,14 @@ function SignUp() {
               edited("password");
               signalTyping();
             }}
-            aria-invalid={invalid("password")}
+            {...invalid("password")}
             autoComplete="new-password"
             minLength={MIN_LEN}
             required
           />
         </label>
       </Field>
-      <Field tip={tip("confirm")}>
+      <Field tip={tip("confirm")} errorId={errorId}>
         <label>
           Passwort bestätigen
           <input
@@ -183,7 +183,7 @@ function SignUp() {
               edited("confirm");
               signalTyping();
             }}
-            aria-invalid={invalid("confirm")}
+            {...invalid("confirm")}
             autoComplete="new-password"
             minLength={MIN_LEN}
             required

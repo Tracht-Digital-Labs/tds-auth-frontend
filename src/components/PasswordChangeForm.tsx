@@ -19,7 +19,7 @@ export default function PasswordChangeForm() {
   const [oldPw, setOldPw] = useState("");
   const [newPw, setNewPw] = useState("");
   const [confirmPw, setConfirmPw] = useState("");
-  const { setError, edited, pill, invalid, tip } = useFormError();
+  const { setError, edited, pill, invalid, tip, errorId } = useFormError();
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(true);
   // The account seen by the guard below. After the change the session is read
@@ -92,11 +92,11 @@ export default function PasswordChangeForm() {
 
   return (
     <form className="auth-form" onSubmit={submit}>
-      <ErrorPill message={pill} />
+      <ErrorPill message={pill} id={errorId} />
       {/* Same artwork signal as the login form — see `artworkSignal.ts`. A form
           that forgets it leaves the composition inert with nothing logged, so
           this suite asserts the emission. */}
-      <Field tip={tip("old")}>
+      <Field tip={tip("old")} errorId={errorId}>
         <label>
           Aktuelles Passwort
           <input
@@ -108,14 +108,14 @@ export default function PasswordChangeForm() {
               edited("old");
               signalTyping();
             }}
-            aria-invalid={invalid("old")}
+            {...invalid("old")}
             autoComplete="current-password"
             autoFocus
             required
           />
         </label>
       </Field>
-      <Field tip={tip("new")}>
+      <Field tip={tip("new")} errorId={errorId}>
         <label>
           Neues Passwort
           <input
@@ -127,14 +127,14 @@ export default function PasswordChangeForm() {
               edited("new");
               signalTyping();
             }}
-            aria-invalid={invalid("new")}
+            {...invalid("new")}
             autoComplete="new-password"
             minLength={MIN_LEN}
             required
           />
         </label>
       </Field>
-      <Field tip={tip("confirm")}>
+      <Field tip={tip("confirm")} errorId={errorId}>
         <label>
           Neues Passwort bestätigen
           <input
@@ -146,7 +146,7 @@ export default function PasswordChangeForm() {
               edited("confirm");
               signalTyping();
             }}
-            aria-invalid={invalid("confirm")}
+            {...invalid("confirm")}
             autoComplete="new-password"
             minLength={MIN_LEN}
             required

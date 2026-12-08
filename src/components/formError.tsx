@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 
 /**
  * Where a form's error is shown.
@@ -13,6 +13,9 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
  *
  * Exactly one element carries the message, and it is `role="alert"` in both
  * places, so it is announced once and tds-shared's error bounce shakes it.
+ * That element carries `errorId`, and every field of the error points at it
+ * with `aria-describedby`, so focusing the field later reads the reason again
+ * (WCAG 3.3.1).
  */
 export const SPLIT_QUERY = "(min-width: 62rem)";
 
@@ -35,6 +38,7 @@ function useSplitLayout(): boolean {
 
 export function useFormError() {
   const [error, setErrorState] = useState<FormError | null>(null);
+  const errorId = useId();
   const split = useSplitLayout();
 
   const setError = useCallback((message: string | null, fields: readonly string[] = []) => {
@@ -54,18 +58,21 @@ export function useFormError() {
     edited,
     /** The pill's message, or null while the tip shows it beside a field. */
     pill: error && anchor === null ? error.message : null,
-    /** `aria-invalid` for a field's input. */
-    invalid: (field: string) => (error?.fields.includes(field) ? true : undefined),
+    /** The id the pill or the tip carries. */
+    errorId,
+    /** Spread onto a field's input: `aria-invalid` and the link to the message. */
+    invalid: (field: string): { "aria-invalid"?: true; "aria-describedby"?: string } =>
+      error?.fields.includes(field) ? { "aria-invalid": true, "aria-describedby": errorId } : {},
     /** The tip's message for this field, or null. */
     tip: (field: string) => (anchor === field ? error!.message : null),
   };
 }
 
 /** The pill above the form. */
-export function ErrorPill({ message }: { message: string | null }) {
+export function ErrorPill({ message, id }: { message: string | null; id?: string }) {
   if (message === null) return null;
   return (
-    <p className="status-pill status-pill--danger auth-error" role="alert">
+    <p id={id} className="status-pill status-pill--danger auth-error" role="alert">
       {message}
     </p>
   );
@@ -77,12 +84,12 @@ export function ErrorPill({ message }: { message: string | null }) {
  * becomes the input's accessible name, so a message in there would rename the
  * field to "Passwort Das aktuelle Passwort ist falsch.".
  */
-export function Field({ tip, children }: { tip: string | null; children: ReactNode }) {
+export function Field({ tip, errorId, children }: { tip: string | null; errorId?: string; children: ReactNode }) {
   return (
     <div className="auth-field">
       {children}
       {tip !== null ? (
-        <p className="auth-field__tip" role="alert">
+        <p id={errorId} className="auth-field__tip" role="alert">
           {tip}
         </p>
       ) : null}

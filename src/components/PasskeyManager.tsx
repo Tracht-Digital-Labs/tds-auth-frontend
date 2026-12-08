@@ -151,6 +151,7 @@ export default function PasskeyManager() {
                 type="button"
                 onClick={() => setPendingDelete(pk)}
                 disabled={deleting}
+                aria-label={`${pk.name ?? "Passkey"} entfernen`}
               >
                 Entfernen
               </button>

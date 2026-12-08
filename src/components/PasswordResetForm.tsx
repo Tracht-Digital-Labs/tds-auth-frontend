@@ -22,7 +22,7 @@ export default function PasswordResetForm() {
 
 function RequestLink() {
   const [email, setEmail] = useState("");
-  const { setError, edited, pill, invalid, tip } = useFormError();
+  const { setError, edited, pill, invalid, tip, errorId } = useFormError();
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -64,8 +64,8 @@ function RequestLink() {
 
   return (
     <form className="auth-form" onSubmit={submit}>
-      <ErrorPill message={pill} />
-      <Field tip={tip("email")}>
+      <ErrorPill message={pill} id={errorId} />
+      <Field tip={tip("email")} errorId={errorId}>
         <label>
           E-Mail
           <input
@@ -77,7 +77,7 @@ function RequestLink() {
               edited("email");
               signalTyping();
             }}
-            aria-invalid={invalid("email")}
+            {...invalid("email")}
             autoComplete="email"
             autoFocus
             required
@@ -97,7 +97,7 @@ function RequestLink() {
 function SetPassword({ token }: { token: string }) {
   const [newPw, setNewPw] = useState("");
   const [confirmPw, setConfirmPw] = useState("");
-  const { setError, edited, pill, invalid, tip } = useFormError();
+  const { setError, edited, pill, invalid, tip, errorId } = useFormError();
   const [expired, setExpired] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -163,8 +163,8 @@ function SetPassword({ token }: { token: string }) {
 
   return (
     <form className="auth-form" onSubmit={submit}>
-      <ErrorPill message={pill} />
-      <Field tip={tip("new")}>
+      <ErrorPill message={pill} id={errorId} />
+      <Field tip={tip("new")} errorId={errorId}>
         <label>
           Neues Passwort
           <input
@@ -176,7 +176,7 @@ function SetPassword({ token }: { token: string }) {
               edited("new");
               signalTyping();
             }}
-            aria-invalid={invalid("new")}
+            {...invalid("new")}
             autoComplete="new-password"
             minLength={MIN_LEN}
             autoFocus
@@ -184,7 +184,7 @@ function SetPassword({ token }: { token: string }) {
           />
         </label>
       </Field>
-      <Field tip={tip("confirm")}>
+      <Field tip={tip("confirm")} errorId={errorId}>
         <label>
           Neues Passwort bestätigen
           <input
@@ -196,7 +196,7 @@ function SetPassword({ token }: { token: string }) {
               edited("confirm");
               signalTyping();
             }}
-            aria-invalid={invalid("confirm")}
+            {...invalid("confirm")}
             autoComplete="new-password"
             minLength={MIN_LEN}
             required

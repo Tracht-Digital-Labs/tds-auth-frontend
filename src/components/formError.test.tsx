@@ -16,17 +16,17 @@ function Harness() {
   api = useFormError();
   return (
     <form>
-      <ErrorPill message={api.pill} />
-      <Field tip={api.tip("a")}>
+      <ErrorPill message={api.pill} id={api.errorId} />
+      <Field tip={api.tip("a")} errorId={api.errorId}>
         <label>
           A
-          <input aria-invalid={api.invalid("a")} />
+          <input {...api.invalid("a")} />
         </label>
       </Field>
-      <Field tip={api.tip("b")}>
+      <Field tip={api.tip("b")} errorId={api.errorId}>
         <label>
           B
-          <input aria-invalid={api.invalid("b")} />
+          <input {...api.invalid("b")} />
         </label>
       </Field>
     </form>
@@ -111,5 +111,34 @@ describe("editing", () => {
     act(() => api.edited("b"));
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByLabelText("A").getAttribute("aria-invalid")).toBeNull();
+  });
+});
+
+describe("the link between field and message", () => {
+  const describedText = (label: string) =>
+    document.getElementById(screen.getByLabelText(label).getAttribute("aria-describedby") ?? "")?.textContent;
+
+  it("points every field of the error at the tip on the split layout", () => {
+    media = stubMatchMedia(true);
+    render(<Harness />);
+    act(() => api.setError("Falsch.", ["a", "b"]));
+    expect(describedText("A")).toBe("Falsch.");
+    expect(describedText("B")).toBe("Falsch.");
+  });
+
+  it("points the fields at the pill on the narrow layout", () => {
+    media = stubMatchMedia(false);
+    render(<Harness />);
+    act(() => api.setError("Falsch.", ["a"]));
+    expect(describedText("A")).toBe("Falsch.");
+    expect(screen.getByLabelText("B").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("drops the link together with the error", () => {
+    render(<Harness />);
+    act(() => api.setError("Falsch.", ["a"]));
+    act(() => api.setError(null));
+    expect(screen.getByLabelText("A").hasAttribute("aria-describedby")).toBe(false);
+    expect(screen.getByLabelText("A").hasAttribute("aria-invalid")).toBe(false);
   });
 });

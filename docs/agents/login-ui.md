@@ -37,7 +37,9 @@ next hides it. `aria-pressed` carries the state under one stable name, "Passwort
   every layout, kept while focused. On the split layout (≥ 62rem, `SPLIT_QUERY`) the message is a tip
   beside the first of those fields; narrower it is the pill above the form. Errors without a field
   (429, 403, network) are always the pill. Exactly one element carries the message, always
-  `role="alert"`. Editing a named field clears the error. tds-shared's `errorBounceScript` (inline in
+  `role="alert"` and carries `errorId`; each named field spreads `invalid(field)`, which sets
+  `aria-invalid` and `aria-describedby` to that id, so the reason is read again on focus. Pass
+  `errorId` to both `<ErrorPill>` and `<Field>`. Editing a named field clears the error. tds-shared's `errorBounceScript` (inline in
   `Layout.astro`) shakes the message, the fields and the submit button as they turn on; the error is
   cleared on every submit, so the same message failing twice shakes again.
 - **The tip is a sibling of the label** (`.auth-field > label` + `.auth-field__tip`), never inside it:
