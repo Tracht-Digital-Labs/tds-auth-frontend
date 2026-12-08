@@ -12,5 +12,8 @@
 .auth-note a,
 .auth-signup a {
   color: var(--color-primary);
+  /* Underlined: in dark mode the primary text alone did not set the link
+     apart from the sentence (axe link-in-text-block, WCAG 1.4.1). */
+  text-decoration: underline;
   text-underline-offset: 0.2em;
 }
