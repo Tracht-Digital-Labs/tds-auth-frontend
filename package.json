@@ -11,7 +11,8 @@
     "type-check": "astro check",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:docker": "node scripts/docker-test.mjs"
+    "test:docker": "node scripts/docker-test.mjs",
+    "audit:a11y": "tds-a11y-audit"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
@@ -33,7 +34,9 @@
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "axe-core": "^4.14.1",
     "jsdom": "^30.0.1",
+    "playwright-core": "^1.62.1",
     "vitest": "^4.1.11"
   }
 }

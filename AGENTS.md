@@ -15,6 +15,7 @@ npm run type-check              # astro check, 0 errors is the gate
 npm run test:run                # vitest: lib, islands, artwork, posture guards
 npm run test:docker             # same gate on Linux / Node 22 (Docker + PAT)
 npm run build                   # → dist/ (the deployed artefact)
+npm run audit:a11y -- <url> <paths>  # axe WCAG 2.2 AA, light + dark (tds-a11y-audit); CI gate
 ```
 
 ## Hard rules

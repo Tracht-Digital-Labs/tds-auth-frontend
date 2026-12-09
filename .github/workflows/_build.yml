@@ -70,6 +70,27 @@ jobs:
       - name: Test
         run: npm run test:run
 
+      - name: Accessibility audit
+        # axe-core (tds-a11y-audit from tds-shared) at WCAG 2.2 AA, light and
+        # dark, desktop and phone width, with reduced motion. Runs against the
+        # DEV server in demo mode with a dead API: CI never reads production
+        # content, and the markup under test is the same. Automated checking
+        # reaches about a third of WCAG; a green run is not a conformance claim.
+        env:
+          PUBLIC_DEMO_MODE: 'true'
+          PUBLIC_AUTH_API_URL: 'http://127.0.0.1:9/auth'
+        run: |
+          npx astro dev --port 4321 &
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:4321/; then break; fi
+            sleep 1
+          done
+          curl -sf -o /dev/null http://localhost:4321/ || {
+            echo "::error title=Dev server never came up::the accessibility audit had nothing to audit"
+            exit 1
+          }
+          npm run audit:a11y -- http://localhost:4321 / /registrieren /passwort-vergessen /passwort /passkeys --widths 1280,390
+
       - name: Configure demo mode
         if: ${{ inputs.publish_branch != '' }}
         run: echo "PUBLIC_DEMO_MODE=${{ inputs.demo_mode }}" >> "$GITHUB_ENV"
