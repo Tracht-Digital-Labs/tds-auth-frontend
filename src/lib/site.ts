@@ -24,4 +24,5 @@ export const site = {
 export const legalLinks = {
   impressum: LEGAL_LINKS.imprint,
   datenschutz: LEGAL_LINKS.privacy,
+  barrierefreiheit: LEGAL_LINKS.accessibility,
 } as const;
