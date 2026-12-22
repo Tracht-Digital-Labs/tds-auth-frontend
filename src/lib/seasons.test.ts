@@ -26,6 +26,10 @@ describe("holiday seasons (tds-shared seasons)", () => {
     expect(layout).not.toContain("mountSeasonEggs");
   });
 
+  it("answers a button press with the season, which reads no keys", () => {
+    expect(layout).toMatch(/<script>\s*import \{ mountSeasonPress \} from "@tracht-digital-labs\/tds-shared\/seasons";\s*mountSeasonPress\(\);/);
+  });
+
   it("takes the decoration from tds-shared, never a local copy", () => {
     expect(read("styles", "global.css")).toContain('@import "@tracht-digital-labs/tds-shared/styles/seasons.css";');
     expect(read("styles", "global", "seasons.css")).not.toMatch(/@keyframes|animation:/);

@@ -79,4 +79,7 @@ Easter Good Friday–Easter Monday, Halloween 24–31 Oct, by the visitor's own 
 - The wordmark wears the hat. **No magic word** (`mountSeasonEggs`) on a page with a password field, and no footer edge
   (the legal row is light and small).
 - Every loop is inside the shared reduced-motion opt-in and nothing reads the pointer, as the artwork rule asks.
+- **A press in the season** (`mountSeasonPress`, reads no keys, so it runs here, tds-shared ≥ 0.68.16, asked for: themed animations on a press):
+  a click on a button fills it briefly with the season's particles, behind its label and clipped to its shape, so
+  text stays in front. Hat and footer edge lie behind their host's letters.
 - `src/lib/seasons.test.ts` pins it.
