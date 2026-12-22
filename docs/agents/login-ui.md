@@ -67,3 +67,16 @@ handing over to the form, an error pushing fields down) run through tds-shared's
 `transitionUpdate` (`reshape()`): spinner and form share the view-transition name `auth-login`, so
 the browser grows one into the other. Pages cross-fade via `page-transitions.css`. LCP is set by the
 cookie notice.
+
+## Holiday seasons (tds-shared `./seasons`, 2026-12-22)
+
+Asked for: the landing page's seasonal themes on the login page too. Christmas 1–26 Dec, New Year 27 Dec–6 Jan,
+Easter Good Friday–Easter Monday, Halloween 24–31 Oct, by the visitor's own date (`seasonBootScript()` inline in
+`<head>`). Preview: `?season=weihnachten|jahreswechsel|ostern|halloween`, `?season=aus`.
+
+- **All of it sits in the artwork panel** (`.auth-season`, decorative, `aria-hidden`, no pointer): particles, a visitor
+  in the sky and the greeting at the panel's foot in coral (6.6:1 on the navy). Never over the form.
+- The wordmark wears the hat. **No magic word** (`mountSeasonEggs`) on a page with a password field, and no footer edge
+  (the legal row is light and small).
+- Every loop is inside the shared reduced-motion opt-in and nothing reads the pointer, as the artwork rule asks.
+- `src/lib/seasons.test.ts` pins it.

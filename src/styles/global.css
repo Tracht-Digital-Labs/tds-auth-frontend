@@ -29,6 +29,7 @@
    page untouched: it writes no `data-surface`, so none of these tokens
    apply to it. */
 @import "@tracht-digital-labs/tds-shared/styles/surfaces/panel.css";
+@import "@tracht-digital-labs/tds-shared/styles/seasons.css";
 
 /* Site-local rules, one partial per part of the page, in cascade order. */
 @import "./global/shell.css";
@@ -44,6 +45,7 @@
 @import "./global/text.css";
 @import "./global/shadows.css";
 @import "./global/registration.css";
+@import "./global/seasons.css";
 
 /* Tailwind ignores node_modules by default, and the shared React islands are
    built out of utility classes (`ThemeToggle` is `inline-flex w-9 h-9

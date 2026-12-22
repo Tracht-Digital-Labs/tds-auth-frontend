@@ -1,0 +1,31 @@
+/* === Holiday seasons (tds-shared seasons, 2026-12-22) =================
+   Asked for: the landing page's seasonal themes on the login page too. All
+   of it sits in the dark artwork panel (decorative, aria-hidden), over the
+   artwork and never over the form: particles, a visitor in the sky and the
+   greeting at the panel's foot. The wordmark wears the hat. Every loop is
+   inside the shared reduced-motion opt-in; nothing reads the pointer. */
+.auth-season {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* On the navy panel the bats fly orange. */
+  --tds-season-bat: #ff9b3d;
+}
+.auth-season__greeting {
+  position: absolute;
+  left: clamp(1.25rem, 4vw, 2.5rem);
+  right: clamp(1.25rem, 4vw, 2.5rem);
+  bottom: clamp(1.25rem, 4vw, 2.5rem);
+  /* Coral on the panel's navy: 6.6:1. */
+  --tds-season-greeting-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  --tds-season-greeting-color: var(--color-accent-pink);
+}
+.auth-season__greeting .tds-season-greeting {
+  margin: 0;
+}
+/* The wordmark has no logo mark: the hat sits on the T. */
+.auth-brand .tds-season-hat {
+  --tds-season-hat-x: -0.55rem;
+  --tds-season-hat-y: -0.8rem;
+  --tds-season-hat-size: 1.25rem;
+}
