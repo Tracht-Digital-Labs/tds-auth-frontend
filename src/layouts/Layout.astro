@@ -127,7 +127,7 @@ const { title, description = site.description, variant = "login" } = Astro.props
       <div class="auth-panel tds-wash">
         <div class="auth-panel__inner">
           <header class="auth-brand">
-            <strong class="brand-wordmark text-lg tds-season-hat-host"
+            <strong class="brand-wordmark text-lg tds-season-hat-host tds-season-hat-host--text"
               ><Fragment set:html={seasonHatMarkup()} />Tracht<span class="accent-italic"> Solutions</span></strong
             >
             <div class="auth-brand__toolbar">
@@ -186,6 +186,13 @@ const { title, description = site.description, variant = "login" } = Astro.props
     {/* Besucher-Statistik: page views and whether the login form was started
         or sent — field names only, never an address or a password. Nothing
         before the visitor agrees to "Statistik". */}
+    {/* The season's burst on a button press (tds-shared seasons): it reads
+        no keys, unlike the magic word, which stays off this page. */}
+    <script>
+      import { mountSeasonPress } from "@tracht-digital-labs/tds-shared/seasons";
+
+      mountSeasonPress();
+    </script>
     <script>
       import { startAnalytics } from "@tracht-digital-labs/tds-shared/analytics";
 
