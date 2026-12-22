@@ -14,6 +14,7 @@ import {
   seasonGreetingMarkup,
   seasonHatMarkup,
   seasonSceneMarkup,
+  seasonWishMarkup,
 } from "@tracht-digital-labs/tds-shared/seasons";
 import "@fontsource/lato/400.css";
 import "@fontsource/lato/700.css";
@@ -127,9 +128,15 @@ const { title, description = site.description, variant = "login" } = Astro.props
       <div class="auth-panel tds-wash">
         <div class="auth-panel__inner">
           <header class="auth-brand">
-            <strong class="brand-wordmark text-lg tds-season-hat-host tds-season-hat-host--text"
-              ><Fragment set:html={seasonHatMarkup()} />Tracht<span class="accent-italic"> Solutions</span></strong
-            >
+            {/* In a season the wordmark wishes, read on from it: "Tracht
+                Solutions wünscht Ihnen frohe Weihnachten" (tds-shared seasons,
+                asked for 2026-12-22). */}
+            <div class="auth-brand__name">
+              <strong class="brand-wordmark text-lg tds-season-hat-host tds-season-hat-host--text"
+                ><Fragment set:html={seasonHatMarkup()} />Tracht<span class="accent-italic"> Solutions</span></strong
+              >
+              <Fragment set:html={seasonWishMarkup("de")} />
+            </div>
             <div class="auth-brand__toolbar">
               <ThemeToggle client:idle />
             </div>
