@@ -76,6 +76,8 @@ Easter Good Friday–Easter Monday, Halloween 24–31 Oct, by the visitor's own 
 
 - **All of it sits in the artwork panel** (`.auth-season`, decorative, `aria-hidden`, no pointer): particles, a visitor
   in the sky and the greeting at the panel's foot in coral (6.6:1 on the navy). Never over the form.
+- **The wordmark wishes** (`seasonWishMarkup("de")`, tds-shared ≥ 0.68.17, asked for 2026-12-22): right of it in
+  `.auth-brand__name`, „Tracht Solutions wünscht Ihnen frohe Weihnachten“; it wraps rather than push the theme toggle.
 - The wordmark wears the hat. **No magic word** (`mountSeasonEggs`) on a page with a password field, and no footer edge
   (the legal row is light and small).
 - Every loop is inside the shared reduced-motion opt-in and nothing reads the pointer, as the artwork rule asks.

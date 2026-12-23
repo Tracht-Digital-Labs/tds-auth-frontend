@@ -23,6 +23,24 @@
 .auth-season__greeting .tds-season-greeting {
   margin: 0;
 }
+/* The wish reads on from the wordmark, on its baseline. The form column is
+   narrow, so it may wrap under itself rather than push the theme toggle out. */
+.auth-brand__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.auth-brand__name .brand-wordmark {
+  flex: none;
+  white-space: nowrap;
+}
+/* Outranks tds-shared's html[data-season] .tds-season-wish, which keeps it on one line. */
+html[data-season] .auth-brand .tds-season-wish {
+  min-width: 0;
+  white-space: normal;
+}
 /* The wordmark has no logo mark: the hat sits on the T. */
 .auth-brand .tds-season-hat {
   --tds-season-hat-x: -0.55rem;

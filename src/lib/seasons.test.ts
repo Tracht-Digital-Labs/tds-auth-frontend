@@ -22,6 +22,12 @@ describe("holiday seasons (tds-shared seasons)", () => {
     expect(read("styles", "global", "seasons.css")).toMatch(/\.auth-season\s*\{[^}]*pointer-events:\s*none/);
   });
 
+  it("has the wordmark wish the season beside it, inside the brand header", () => {
+    const header = layout.slice(layout.indexOf('<header class="auth-brand">'), layout.indexOf("</header>"));
+    expect(header.indexOf('seasonWishMarkup("de")')).toBeGreaterThan(header.indexOf("</strong"));
+    expect(header.indexOf('seasonWishMarkup("de")')).toBeLessThan(header.indexOf('<div class="auth-brand__toolbar">'));
+  });
+
   it("listens for no magic word on a page with a password field", () => {
     expect(layout).not.toContain("mountSeasonEggs");
   });
