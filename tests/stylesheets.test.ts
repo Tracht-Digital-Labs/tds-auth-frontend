@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { readStylesheet } from "./stylesheet";
 
 /**
  * `global.css` ships only the partials it imports. A partial under
@@ -23,5 +24,11 @@ describe("global.css", () => {
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/^@(import|source) "[^"]+";$/gm, "");
     expect(rest.trim()).toBe("");
+  });
+});
+
+describe("form messages", () => {
+  it("wrap, because the shared status pill is a one-line badge", () => {
+    expect(readStylesheet("global")).toMatch(/p\.status-pill \{[^}]*white-space: normal;/);
   });
 });

@@ -62,3 +62,14 @@
     justify-content: center;
   }
 }
+/* A form's message is a sentence, but the shared pill is a one-word status:
+   uppercase, 10px, one line. Long messages ran off the page on a phone. */
+p.status-pill {
+  border-radius: var(--tds-radius-alert);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+  white-space: normal;
+}
