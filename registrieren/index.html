@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- The cross-page transition switch, as early as it can be: Chrome decides the
+         incoming page's opt-in at its first render, and the stylesheet linked at the
+         end of this head often arrives later (tds-shared pageTransitionOptIn). --><style>@view-transition{navigation:auto;types:page}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><meta name="description" content="Zentrale Anmeldung für Tracht Digital Solutions."><meta name="theme-color" content="#050f68"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="/favicon-tds-2026.png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script>document.documentElement.classList.add("js");</script><script>(function () {
+  /* The cross-site preference cookie (tds-shared/prefs), parsed once and
+     published as window.__tdsPrefs for the other pre-paint scripts of a site
+     (reader zoom, sidebar state) — so none of them re-implements the parse. */
+  var prefs = {};
+  try {
+    var m = document.cookie.match(/(?:^|;\s*)tds_prefs=([^;]*)/);
+    if (m) prefs = JSON.parse(decodeURIComponent(m[1])) || {};
+  } catch (e) { prefs = {}; }
+  window.__tdsPrefs = prefs;
+  function apply(root) {
+    try {
+      var saved = localStorage.getItem("tds-theme");
+      if (saved === "light" || saved === "dark") {
+        root.setAttribute("data-theme", saved);
+        return;
+      }
+    } catch (e) { /* storage disabled — fall through to the cookie / OS */ }
+    if (prefs.theme === "light" || prefs.theme === "dark") {
+      root.setAttribute("data-theme", prefs.theme);
+      return;
+    }
+    var dark = window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+  }
+  apply(document.documentElement);
+  document.addEventListener("astro:before-swap", function (event) {
+    apply(event.newDocument.documentElement);
+  });
+})();</script><script>try{var w=[["easter","2025-04-18","2025-04-21"],["halloween","2025-10-24","2025-10-31"],["christmas","2025-12-01","2025-12-26"],["newyear","2025-12-27","2026-01-06"],["easter","2026-04-03","2026-04-06"],["halloween","2026-10-24","2026-10-31"],["christmas","2026-12-01","2026-12-26"],["newyear","2026-12-27","2027-01-06"],["easter","2027-03-26","2027-03-29"],["halloween","2027-10-24","2027-10-31"],["christmas","2027-12-01","2027-12-26"],["newyear","2027-12-27","2028-01-06"]],p={"christmas":"christmas","weihnachten":"christmas","newyear":"newyear","jahreswechsel":"newyear","silvester":"newyear","easter":"easter","ostern":"easter","halloween":"halloween","off":"off","aus":"off"},q=new URLSearchParams(location.search).get("season"),s=null;if(q&&p[q.toLowerCase()]){s=p[q.toLowerCase()]}else{var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);for(var i=0;i<w.length;i++)if(w[i][1]<=t&&t<=w[i][2]){s=w[i][0];break}}if(s&&s!=="off")document.documentElement.setAttribute("data-season",s)}catch(e){}</script><script>(function () {
+  try {
+    var d = document, r = d.documentElement, w = window, KEY = "tds-splash";
+    var ss, ls = null;
+    try { ss = w.sessionStorage; } catch (e) { return; }
+    if (!ss) return;
+    try { ls = w.localStorage; } catch (e) { ls = null; }
+
+    var comfort = false;
+    if (ls) {
+      try {
+        var c = JSON.parse(ls.getItem("tds-consent") || "null");
+        comfort = !!(c && c.v === 2 && c.choices && c.choices.functional === true);
+      } catch (e) { comfort = false; }
+      if (!comfort) ls.removeItem(KEY);
+    }
+
+    var now = Date.now(), seen = !!ss.getItem(KEY);
+    if (comfort) {
+      var at = Number(ls.getItem(KEY));
+      if (at > 0 && now - at < 30 * 864e5) seen = true;
+      else ls.setItem(KEY, String(now));
+    }
+    ss.setItem(KEY, "1");
+    // A decision made on this page counts at once: granted, the splash this
+    // tab has shown is remembered; withdrawn, the remembered time goes.
+    if (ls) w.addEventListener("tds:consent-change", function (e) {
+      try {
+        var granted = !!(e.detail && e.detail.choices && e.detail.choices.functional === true);
+        if (granted) { if (!ls.getItem(KEY)) ls.setItem(KEY, String(Date.now())); }
+        else ls.removeItem(KEY);
+      } catch (err) { /* storage refused: nothing to remember */ }
+    });
+    if (seen) return;
+    if (r.hasAttribute("data-no-splash") || r.hasAttribute("data-a11y-motion")) return;
+    if (w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var style = d.createElement("style");
+    style.textContent = "#tds-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:#fff}#tds-splash.is-out{pointer-events:none}#tds-splash>s,#tds-splash>u{position:absolute;inset:0;clip-path:inset(0 0 0 0);transition:clip-path 620ms cubic-bezier(.7,0,.2,1)}#tds-splash>s{background:#a4153f}#tds-splash>u{background:var(--color-surface-navy,#050f68)}#tds-splash.is-out>u{clip-path:inset(0 0 100% 0);transition-delay:80ms}#tds-splash.is-out>s{clip-path:inset(0 0 100% 0);transition-delay:150ms}#tds-splash>span{position:relative;display:grid;justify-items:center;gap:.6em;padding-inline:1.5rem;text-align:center;font-size:clamp(1.5rem,1rem + 1.5vw,2.5rem);transition:transform 300ms cubic-bezier(.4,0,1,1),opacity 300ms linear}#tds-splash.is-out>span{transform:translateY(-.5em);opacity:0}#tds-splash b{font:700 1em/1.15 var(--font-display,\"Lato\",\"Helvetica Neue\",Arial,sans-serif);letter-spacing:-.015em}#tds-splash b>span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}#tds-splash b>span>span{display:inline-block;animation:tds-splash-rise 700ms cubic-bezier(.16,1,.3,1) both}#tds-splash b>span:nth-of-type(2)>span{animation-delay:90ms}#tds-splash b>span:nth-of-type(3)>span{animation-delay:180ms}@keyframes tds-splash-rise{from{transform:translateY(110%)}to{transform:none}}#tds-splash>span>i{display:flex;gap:.33em;height:.22em}#tds-splash>span>i>i{border-radius:999px;transform-origin:left;animation:tds-splash-draw 520ms cubic-bezier(.16,1,.3,1) both}#tds-splash>span>i>i:nth-child(1){width:2.35em;background:#a4153f;animation-delay:480ms}#tds-splash>span>i>i:nth-child(2){width:1.1em;background:#ff7a9c;animation-delay:600ms}#tds-splash>span>i>i:nth-child(3){width:.68em;background:#e9b455;animation-delay:700ms}@keyframes tds-splash-draw{from{transform:scaleX(0)}to{transform:none}}html.tds-splash-lock{overflow:hidden}#tds-splash>u::before{content:\"\";position:absolute;inset:0;pointer-events:none;display:none;background-size:173px 151px,251px 233px,331px 307px}html[data-season] #tds-splash>u::before{display:block}html[data-season=christmas] #tds-splash>u::before{background-image:radial-gradient(circle at 31% 23%,#fff 0 2.2px,transparent 2.8000000000000003px),radial-gradient(circle at 72% 61%,rgba(255,255,255,.85) 0 3.4px,transparent 4px),radial-gradient(circle at 13% 83%,rgba(255,255,255,.7) 0 4.6px,transparent 5.199999999999999px);animation:tds-splash-christmas 6000ms linear infinite}@keyframes tds-splash-christmas{from{background-position:0 0,0 0,0 0}to{background-position:17px 151px,25px 233px,33px 307px}}html[data-season=newyear] #tds-splash>u::before{background-image:radial-gradient(circle at 31% 23%,#e9b455 0 2.6px,transparent 3.2px),radial-gradient(circle at 72% 61%,#ff7a9c 0 3.2px,transparent 3.8000000000000003px),radial-gradient(circle at 13% 83%,#fff3c4 0 2px,transparent 2.6px);animation:tds-splash-newyear 4600ms linear infinite}@keyframes tds-splash-newyear{from{background-position:0 0,0 0,0 0}to{background-position:0px -151px,0px -233px,0px -307px}}html[data-season=newyear] #tds-splash>s{background:#c99a3c}html[data-season=easter] #tds-splash>u::before{background-image:radial-gradient(circle at 31% 23%,#f9c6d3 0 3.6px,transparent 4.2px),radial-gradient(circle at 72% 61%,#cfe8b0 0 4.2px,transparent 4.8px),radial-gradient(circle at 13% 83%,#fde7a0 0 3.4px,transparent 4px);animation:tds-splash-easter 7600ms linear infinite}@keyframes tds-splash-easter{from{background-position:0 0,0 0,0 0}to{background-position:61px 151px,88px 233px,116px 307px}}html[data-season=easter] #tds-splash>s{background:#5f8f45}html[data-season=halloween] #tds-splash>u::before{background-image:radial-gradient(circle at 31% 23%,#ff9a3c 0 2.6px,transparent 3.2px),radial-gradient(circle at 72% 61%,#b07cd8 0 3.2px,transparent 3.8000000000000003px),radial-gradient(circle at 13% 83%,#ffc06b 0 2px,transparent 2.6px);animation:tds-splash-halloween 5200ms linear infinite}@keyframes tds-splash-halloween{from{background-position:0 0,0 0,0 0}to{background-position:-17px -151px,-25px -233px,-33px -307px}}html[data-season=halloween] #tds-splash>s{background:#d9661f}";
+    var layer = d.createElement("div");
+    layer.id = "tds-splash";
+    layer.setAttribute("aria-hidden", "true");
+    layer.appendChild(d.createElement("s"));
+    layer.appendChild(d.createElement("u"));
+    var mark = d.createElement("span");
+    var name = d.createElement("b");
+    ["Tracht", "Digital", "Solutions"].forEach(function (word, i) {
+      if (i) name.appendChild(d.createTextNode(" "));
+      var mask = d.createElement("span"), inner = d.createElement("span");
+      inner.textContent = word;
+      mask.appendChild(inner);
+      name.appendChild(mask);
+    });
+    var bar = d.createElement("i");
+    for (var k = 0; k < 3; k++) bar.appendChild(d.createElement("i"));
+    mark.appendChild(name);
+    mark.appendChild(bar);
+    layer.appendChild(mark);
+    (d.head || r).appendChild(style);
+    r.appendChild(layer);
+    r.classList.add("tds-splash-lock");
+
+    var done = false;
+    function leave() {
+      if (done) return;
+      done = true;
+      setTimeout(function () {
+        layer.classList.add("is-out");
+        r.classList.remove("tds-splash-lock");
+        setTimeout(function () {
+          if (layer.parentNode) layer.parentNode.removeChild(layer);
+          if (style.parentNode) style.parentNode.removeChild(style);
+        }, 800);
+      }, Math.max(0, 1400 - (Date.now() - now)));
+    }
+    setTimeout(leave, 2400);
+    function ready() {
+      var h = w.innerHeight, waits = [];
+      d.querySelectorAll("img").forEach(function (img) {
+        var b = img.getBoundingClientRect();
+        if (b.bottom > 0 && b.top < h && b.width > 0 && !img.complete) {
+          waits.push(new Promise(function (f) {
+            img.addEventListener("load", f, { once: true });
+            img.addEventListener("error", f, { once: true });
+          }));
+        }
+      });
+      if (d.fonts && d.fonts.ready) waits.push(d.fonts.ready);
+      Promise.all(waits).then(leave, leave);
+    }
+    if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", ready, { once: true });
+    else ready();
+  } catch (e) { /* a splash must never break a page */ }
+})();</script><script>(function () {
+  if (window.__tdsBounce) return;
+  var KF = [{"translate":"0px 0px"},{"translate":"-7px 0px","offset":0.16},{"translate":"6px 0px","offset":0.36},{"translate":"-4px 0px","offset":0.56},{"translate":"2px 0px","offset":0.76},{"translate":"0px 0px"}];
+  var OPT = {"duration":420,"easing":"ease-out","composite":"add"};
+  var ERR = '[role="alert"], .form-alert, .tds-toast--error, .tds-alert--danger, [data-error]';
+  function still() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function bounce(el) {
+    if (!el || !el.animate || still()) return;
+    if (el.closest && el.closest("[inert], .tds-theme-preview")) return;
+    var running = el.getAnimations ? el.getAnimations() : [];
+    for (var i = 0; i < running.length; i++) if (running[i].id === "tds-bounce") running[i].cancel();
+    try { el.animate(KF, OPT).id = "tds-bounce"; } catch (e) { /* no Web Animations */ }
+  }
+  window.__tdsBounce = bounce;
+
+  var last = null, lastAt = 0;
+  function remember(el) { if (el) { last = el; lastAt = Date.now(); } }
+  function blame() {
+    if (last && last.isConnected && Date.now() - lastAt < 4000) bounce(last);
+    last = null;
+  }
+  document.addEventListener("submit", function (e) { remember(e.submitter); }, true);
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    remember(t && t.closest ? t.closest('button, [role="button"], input[type="submit"], input[type="button"]') : null);
+  }, true);
+  document.addEventListener("invalid", function (e) { bounce(e.target); blame(); }, true);
+
+  var live = document.readyState !== "loading";
+  if (!live) document.addEventListener("DOMContentLoaded", function () { live = true; });
+  document.addEventListener("astro:before-swap", function () { live = false; });
+  document.addEventListener("astro:after-swap", function () {
+    requestAnimationFrame(function () { live = true; });
+  });
+
+  function errorIn(node) {
+    if (node.nodeType !== 1) return null;
+    if (node.matches(ERR)) return node;
+    return node.firstElementChild ? node.querySelector(ERR) : null;
+  }
+  new MutationObserver(function (records) {
+    if (!live) return;
+    var hits = [];
+    function add(el) {
+      if (!el || el.getAttribute("data-bounce") === "off" || hits.indexOf(el) >= 0) return;
+      if (!(el.textContent || "").trim() && !el.matches("[aria-invalid]")) return;
+      hits.push(el);
+    }
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      if (r.type === "attributes") {
+        if (r.target.getAttribute("aria-invalid") === "true" && r.oldValue !== "true") add(r.target);
+        continue;
+      }
+      var found = false;
+      for (var j = 0; j < r.addedNodes.length; j++) {
+        var n = r.addedNodes[j];
+        var err = errorIn(n);
+        if (err) { add(err); found = true; }
+        if (n.nodeType === 1 && n.matches('[aria-invalid="true"]')) { add(n); found = true; }
+      }
+      if (!found) {
+        var host = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        var owner = host && host.closest ? host.closest(ERR) : null;
+        if (owner && (r.type === "characterData" || r.addedNodes.length)) add(owner);
+      }
+    }
+    if (!hits.length) return;
+    for (var k = 0; k < hits.length; k++) {
+      var nested = false;
+      for (var m = 0; m < hits.length; m++) if (m !== k && hits[m].contains(hits[k])) nested = true;
+      if (!nested) bounce(hits[k]);
+    }
+    blame();
+  }).observe(document.documentElement, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["aria-invalid"],
+    attributeOldValue: true,
+  });
+})();</script><script>(function () {
+  if (window.__tdsOffscreen || !window.IntersectionObserver || !document.getAnimations) return;
+  window.__tdsOffscreen = true;
+  var ATTR = "data-tds-offscreen";
+  var watched = new WeakSet();
+  var ours = new WeakSet();
+  function endless(a) {
+    var t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+    return !!t && t.iterations === Infinity;
+  }
+  function isCss(a) { return typeof a.animationName === "string"; }
+  var io = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      var el = entries[i].target, off = !entries[i].isIntersecting;
+      if (off) el.setAttribute(ATTR, ""); else el.removeAttribute(ATTR);
+      var list = el.getAnimations ? el.getAnimations() : [];
+      for (var j = 0; j < list.length; j++) {
+        var a = list[j];
+        if (isCss(a) || !endless(a)) continue;
+        if (off && a.playState === "running") { a.pause(); ours.add(a); }
+        else if (!off && ours.has(a)) { ours.delete(a); a.play(); }
+      }
+    }
+  }, { rootMargin: "128px" });
+  function watch(el) {
+    if (!el || el.nodeType !== 1 || watched.has(el)) return;
+    watched.add(el);
+    io.observe(el);
+  }
+  function scan() {
+    var all = document.getAnimations();
+    for (var i = 0; i < all.length; i++) {
+      var a = all[i];
+      var el = a.effect && a.effect.target;
+      if (!el || !endless(a)) continue;
+      watch(el);
+      if (!isCss(a) && a.playState === "running" && el.hasAttribute(ATTR)) { a.pause(); ours.add(a); }
+    }
+  }
+  document.addEventListener("animationstart", function (e) {
+    var el = e.target;
+    if (!el || !el.getAnimations) return;
+    var list = el.getAnimations();
+    for (var i = 0; i < list.length; i++) if (endless(list[i])) { watch(el); return; }
+  }, true);
+  var timer = 0;
+  function later(ms) {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (window.requestIdleCallback) requestIdleCallback(scan, { timeout: 1000 }); else scan();
+    }, ms);
+  }
+  new MutationObserver(function () { later(400); }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === "complete") later(0); else window.addEventListener("load", function () { later(0); setTimeout(scan, 3000); });
+  document.addEventListener("astro:page-load", function () { later(200); });
+})();</script><link rel="preconnect" href="https://api.tracht-digital.de" crossorigin><meta name="generator" content="Astro v7.5.3"><title>Konto anlegen | Tracht Digital Solutions</title><link rel="stylesheet" href="/_astro/Layout.CRDONiFP.css"><script type="module" src="/_astro/page.CqFmlACn.js"></script></head><body><main class="auth-page"><div class="auth-panel tds-wash"><div class="auth-panel__inner"><header class="auth-brand"><div class="auth-brand__name"><strong class="brand-wordmark text-lg tds-season-hat-host tds-season-hat-host--text"><span class="tds-season-hat" aria-hidden="true"><svg class="tds-season-hat__art tds-season-hat__art--christmas" viewBox="0 0 32 28"><path d="M4 22C8 10 16 3 26 6l-4 6c2 3 2 6 1 10z" fill="#d7263d"/><rect x="2" y="20" width="23" height="6" rx="3" fill="#fff"/><circle cx="26" cy="7" r="3.6" fill="#fff"/></svg><svg class="tds-season-hat__art tds-season-hat__art--newyear" viewBox="0 0 32 28"><path d="M6 25 16 3l10 22z" fill="#8f9cff"/><path d="m8.8 19 3.4-7.6 7.6 3.8 2.4 5.4zM14 7.4l2-4.4 2.3 5z" fill="#f2b84b"/><rect x="4" y="23" width="24" height="3" rx="1.5" fill="#ff6f9c"/><circle cx="16" cy="3" r="2.6" fill="#ff6f9c"/></svg><svg class="tds-season-hat__art tds-season-hat__art--easter" viewBox="0 0 32 28"><ellipse cx="10" cy="13" rx="4.5" ry="12" fill="#efe6da" transform="rotate(-14 10 13)"/><ellipse cx="10" cy="14" rx="2.2" ry="8.5" fill="#ffc2d1" transform="rotate(-14 10 14)"/><ellipse cx="22" cy="13" rx="4.5" ry="12" fill="#efe6da" transform="rotate(12 22 13)"/><ellipse cx="22" cy="14" rx="2.2" ry="8.5" fill="#ffc2d1" transform="rotate(12 22 14)"/></svg><svg class="tds-season-hat__art tds-season-hat__art--halloween" viewBox="0 0 32 28"><path d="M9 21 15 4c3-2 7-2 9 1-3 0-5 1-6 4l4 12z" fill="#2a2140"/><rect x="1" y="20" width="30" height="5" rx="2.5" fill="#2a2140"/><rect x="10" y="17" width="12.5" height="3.2" fill="#ff8a2a"/></svg></span>Tracht<span class="accent-italic"> Solutions</span></strong><span class="tds-season-wish" aria-hidden="true" data-christmas="wünscht Ihnen frohe Weihnachten" data-newyear="wünscht Ihnen einen guten Rutsch" data-easter="wünscht Ihnen frohe Ostern" data-halloween="wünscht Ihnen ein schaurig-schönes Halloween"></span></div><div class="auth-brand__toolbar"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z1U0h5E" prefix="r6" component-url="/_astro/theme-toggle.CZllfPS7.js" component-export="ThemeToggle" renderer-url="/_astro/client.CrXDwzfK.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;ThemeToggle&quot;,&quot;value&quot;:true}" await-children><button type="button" aria-label="Auf Dunkel umschalten" title="Auf Dunkel umschalten" class="tds-theme-toggle inline-flex items-center justify-center w-9 h-9 rounded-full text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-black/5 active:bg-black/10 transition-colors cursor-pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="block"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="6.99" y2="6.99"></line><line x1="17.01" y1="17.01" x2="19.07" y2="19.07"></line><line x1="4.93" y1="19.07" x2="6.99" y2="17.01"></line><line x1="17.01" y1="6.99" x2="19.07" y2="4.93"></line></svg></button><!--astro:end--></astro-island></div></header><span aria-hidden="true" class="tds-brandbar tds-brandbar--sm auth-brand__bar"></span><h1>Konto anlegen</h1><p class="auth-card__lede">Ein Konto für Premium-Werkzeuge und alles Weitere. Nach dem Absenden kommt eine E-Mail mit einem Bestätigungslink.</p><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><astro-island uid="13uzTh" prefix="r5" component-url="/_astro/RegisterForm.L_pV5GOn.js" component-export="default" renderer-url="/_astro/client.CrXDwzfK.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;RegisterForm&quot;,&quot;value&quot;:true}" await-children><form class="auth-form"><div class="auth-field"><label>Name<input class="field-boxed" type="text" autoComplete="name" maxLength="120" autofocus="" required="" value=""/></label></div><div class="auth-field"><label>E-Mail<input class="field-boxed" type="email" autoComplete="email" required="" value=""/></label></div><div class="auth-field"><label>Passwort (mindestens <!-- -->12<!-- --> Zeichen)<input class="field-boxed" type="password" autoComplete="new-password" minLength="12" required="" value=""/></label></div><div class="auth-field"><label>Passwort bestätigen<input class="field-boxed" type="password" autoComplete="new-password" minLength="12" required="" value=""/></label></div><p class="auth-note">Mit dem Anlegen gilt die <a href="https://tracht-digital.de/legal/datenschutz">Datenschutzerklärung</a>. Das Konto wird erst nach Bestätigung der E-Mail-Adresse aktiv.</p><button class="btn btn-primary" type="submit">Konto anlegen</button><a class="btn btn-ghost" href="/">Schon ein Konto? Anmelden</a></form><!--astro:end--></astro-island></div></div><div class="auth-art" aria-hidden="true"><astro-island uid="1Yealm" prefix="r7" component-url="/_astro/LoginArtwork.BmBSMJr9.js" component-export="default" renderer-url="/_astro/client.CrXDwzfK.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;LoginArtwork&quot;,&quot;value&quot;:true}"></astro-island><div class="auth-season"><div class="tds-season-scene tds-season-scene--local" aria-hidden="true"><span class="tds-season-scene__p" style="--x: 61.8%; --y: 51.2%; --z: 0.38; --fall: 21.4s; --sway: 4.8s; --delay: -19.6s"></span><span class="tds-season-scene__p" style="--x: 23.6%; --y: 89.4%; --z: 0.76; --fall: 16.8s; --sway: 3.8s; --delay: -13.3s"></span><span class="tds-season-scene__p" style="--x: 85.4%; --y: 27.6%; --z: 0.15; --fall: 24.2s; --sway: 5.4s; --delay: -6.9s"></span><span class="tds-season-scene__p" style="--x: 47.2%; --y: 65.8%; --z: 0.53; --fall: 19.7s; --sway: 4.4s; --delay: -0.5s"></span><span class="tds-season-scene__p" style="--x: 9%; --y: 4%; --z: 0.91; --fall: 15.1s; --sway: 3.4s; --delay: -20.1s"></span><span class="tds-season-scene__p" style="--x: 70.8%; --y: 42.2%; --z: 0.29; --fall: 22.5s; --sway: 5s; --delay: -13.8s"></span><span class="tds-season-scene__p" style="--x: 32.6%; --y: 80.4%; --z: 0.67; --fall: 17.9s; --sway: 4s; --delay: -7.4s"></span><span class="tds-season-scene__p" style="--x: 94.4%; --y: 18.6%; --z: 0.06; --fall: 25.3s; --sway: 5.7s; --delay: -1s"></span><span class="tds-season-scene__p" style="--x: 56.2%; --y: 56.8%; --z: 0.44; --fall: 20.7s; --sway: 4.7s; --delay: -20.6s"></span><span class="tds-season-scene__p" style="--x: 18%; --y: 95%; --z: 0.82; --fall: 16.2s; --sway: 3.7s; --delay: -14.3s"></span><span class="tds-season-scene__p" style="--x: 79.8%; --y: 33.2%; --z: 0.2; --fall: 23.6s; --sway: 5.3s; --delay: -7.9s"></span><span class="tds-season-scene__p" style="--x: 41.6%; --y: 71.4%; --z: 0.58; --fall: 19s; --sway: 4.3s; --delay: -1.5s"></span><span class="tds-season-scene__p" style="--x: 3.4%; --y: 9.6%; --z: 0.97; --fall: 14.4s; --sway: 3.3s; --delay: -21.1s"></span><span class="tds-season-scene__p" style="--x: 65.2%; --y: 47.8%; --z: 0.35; --fall: 21.8s; --sway: 4.9s; --delay: -14.8s"></span><span class="tds-season-scene__p" style="--x: 27.1%; --y: 85.9%; --z: 0.73; --fall: 17.2s; --sway: 3.9s; --delay: -8.4s"></span><span class="tds-season-scene__p" style="--x: 88.9%; --y: 24.1%; --z: 0.11; --fall: 24.7s; --sway: 5.5s; --delay: -2s"></span><span class="tds-season-scene__p" style="--x: 50.7%; --y: 62.3%; --z: 0.49; --fall: 20.1s; --sway: 4.5s; --delay: -21.7s"></span><span class="tds-season-scene__p" style="--x: 12.5%; --y: 0.5%; --z: 0.88; --fall: 15.5s; --sway: 3.5s; --delay: -15.3s"></span><span class="tds-season-scene__p" style="--x: 74.3%; --y: 38.7%; --z: 0.26; --fall: 22.9s; --sway: 5.1s; --delay: -8.9s"></span><span class="tds-season-scene__p" style="--x: 36.1%; --y: 76.9%; --z: 0.64; --fall: 18.3s; --sway: 4.1s; --delay: -2.5s"></span><span class="tds-season-scene__p" style="--x: 97.9%; --y: 15.1%; --z: 0.02; --fall: 25.7s; --sway: 5.7s; --delay: -22.2s"></span><span class="tds-season-scene__p" style="--x: 59.7%; --y: 53.3%; --z: 0.4; --fall: 21.2s; --sway: 4.8s; --delay: -15.8s"></span><span class="tds-season-scene__p" style="--x: 21.5%; --y: 91.5%; --z: 0.79; --fall: 16.6s; --sway: 3.8s; --delay: -9.4s"></span><span class="tds-season-scene__p" style="--x: 83.3%; --y: 29.7%; --z: 0.17; --fall: 24s; --sway: 5.4s; --delay: -3s"></span><span class="tds-season-scene__p" style="--x: 45.1%; --y: 67.9%; --z: 0.55; --fall: 19.4s; --sway: 4.4s; --delay: -22.7s"></span><span class="tds-season-scene__p" style="--x: 6.9%; --y: 6.1%; --z: 0.93; --fall: 14.8s; --sway: 3.4s; --delay: -16.3s"></span><span class="tds-season-scene__p" style="--x: 68.7%; --y: 44.3%; --z: 0.31; --fall: 22.2s; --sway: 5s; --delay: -9.9s"></span><span class="tds-season-scene__p" style="--x: 30.5%; --y: 82.5%; --z: 0.7; --fall: 17.7s; --sway: 4s; --delay: -3.6s"></span><span class="tds-season-scene__p" style="--x: 92.3%; --y: 20.7%; --z: 0.08; --fall: 25.1s; --sway: 5.6s; --delay: -23.2s"></span><span class="tds-season-scene__p" style="--x: 54.1%; --y: 58.9%; --z: 0.46; --fall: 20.5s; --sway: 4.6s; --delay: -16.8s"></span><span class="tds-season-scene__p" style="--x: 15.9%; --y: 97.1%; --z: 0.84; --fall: 15.9s; --sway: 3.6s; --delay: -10.4s"></span><span class="tds-season-scene__p" style="--x: 77.7%; --y: 35.3%; --z: 0.22; --fall: 23.3s; --sway: 5.2s; --delay: -4.1s"></span><div class="tds-season-sky"><svg class="tds-season-sky__art tds-season-sky__art--christmas" viewBox="0 0 120 40"><path d="M34 23 80 19" class="tds-season-sky__rein"/><g class="tds-season-sky__deer"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="tds-season-sky__leg tds-season-sky__leg--back tds-season-sky__leg--far" d="M83 22l-2 6 1 6" stroke="#4e3520"/><path class="tds-season-sky__leg tds-season-sky__leg--front tds-season-sky__leg--far" d="M97 21l2 6-1 6" stroke="#4e3520"/><path class="tds-season-sky__leg tds-season-sky__leg--back" d="M79 22l-2 6 1 6" stroke="#6b4a2b"/><path class="tds-season-sky__leg tds-season-sky__leg--front" d="M93 22l2 6-1 6" stroke="#6b4a2b"/></g><ellipse cx="88" cy="19" rx="12" ry="5.5" fill="#6b4a2b"/><path d="M77 16l-4-3" stroke="#6b4a2b" stroke-width="2.6" stroke-linecap="round"/><g class="tds-season-sky__head"><path d="M96 17l5-6" stroke="#6b4a2b" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="104" cy="10" rx="5.2" ry="3.3" fill="#6b4a2b"/><path d="M102 7l-2-5M100.5 4l-4-1M105 7l2-5M106.5 3.5l4-1" stroke="#6b4a2b" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="109" cy="10.5" r="2" fill="#d7263d"/></g></g><g class="tds-season-sky__sleigh"><path d="M4 22h32l-4 10H10z" fill="#d7263d"/><path d="M2 34h38" stroke="#f2b84b" stroke-width="2.4" stroke-linecap="round"/><rect x="12" y="14" width="16" height="9" rx="3" fill="#4fbf7b"/></g></svg><svg class="tds-season-sky__art tds-season-sky__art--newyear" viewBox="0 0 120 40"><path d="M6 30 96 12" stroke="#f2b84b" stroke-width="2" stroke-linecap="round" opacity="0.6"/><path d="M100 4l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f2b84b"/></svg><svg class="tds-season-sky__art tds-season-sky__art--easter" viewBox="0 0 120 40"><g class="tds-season-sky__wing"><path d="M60 20C48 4 36 8 40 18c-8 2-6 14 6 10 4-2 10-6 14-8z" fill="#ffc2d1"/><path d="M60 20c12-16 24-12 20-2 8 2 6 14-6 10-4-2-10-6-14-8z" fill="#ffc2d1"/></g><path d="M60 12v18" stroke="#2a2140" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="tds-season-sky__art tds-season-sky__art--halloween" viewBox="0 0 120 40"><path d="M22 30 110 24" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/><path d="M24 30c-6-4-14-5-20-1 6 3 14 5 20 1z" fill="#c9a26b"/><path d="M44 28c-2-8 2-14 8-16l4 14z" fill="#2a2140"/><circle cx="54" cy="10" r="4.5" fill="#9fd48a"/><path d="M47 8l9-10 3 10z" fill="#2a2140"/><path d="M44 8h18" stroke="#2a2140" stroke-width="2.4" stroke-linecap="round"/></svg></div></div><div class="auth-season__greeting"><p class="tds-season-greeting" data-christmas="Frohe Weihnachten und erholsame Feiertage" data-newyear="Einen guten Start ins neue Jahr" data-easter="Frohe Ostern" data-halloween="Happy Halloween"><svg class="tds-season-greeting__mark tds-season-greeting__mark--christmas" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="m9.5 4.5 2.5 2.5 2.5-2.5M9.5 19.5l2.5-2.5 2.5 2.5M4 10.5l3.4-.9-.9-3.4M20 13.5l-3.4.9.9 3.4M4 13.5l3.4.9-.9 3.4M20 10.5l-3.4-.9.9-3.4"/></g></svg><svg class="tds-season-greeting__mark tds-season-greeting__mark--newyear" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2"/></g></svg><svg class="tds-season-greeting__mark tds-season-greeting__mark--easter" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m5.6 12 2.1 2 2.1-2 2.2 2 2.1-2 2.1 2 2.2-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg class="tds-season-greeting__mark tds-season-greeting__mark--halloween" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5c1-2 2.4-3 4-3.2" stroke-linecap="round"/><ellipse cx="12" cy="14" rx="8.5" ry="7"/><path d="M12 7v14"/></g></svg></p></div></div></div></main><footer><nav class="auth-legal" aria-label="Rechtliches"><a href="https://tracht-digital.de/legal/impressum">Impressum</a><a href="https://tracht-digital.de/legal/datenschutz">Datenschutz</a><a href="https://tracht-digital.de/legal/barrierefreiheit">Barrierefreiheit</a><astro-island uid="Z1fIqza" prefix="r8" component-url="/_astro/index.eX47f7Me.js" component-export="ConsentLink" renderer-url="/_astro/client.CrXDwzfK.js" props="{&quot;lang&quot;:[0,&quot;de&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;ConsentLink&quot;,&quot;value&quot;:true}" await-children><button type="button" class="consent-link">Cookie-Einstellungen</button><!--astro:end--></astro-island></nav></footer><script type="module" src="/_astro/Layout.astro_astro_type_script_index_0_lang.0yifHyGv.js"></script><script type="module" src="/_astro/Layout.astro_astro_type_script_index_1_lang.ZtWNsbQt.js"></script><astro-island uid="1WTRpF" prefix="r9" component-url="/_astro/index.eX47f7Me.js" component-export="ConsentBanner" renderer-url="/_astro/client.CrXDwzfK.js" props="{&quot;lang&quot;:[0,&quot;de&quot;],&quot;variant&quot;:[0,&quot;panel&quot;],&quot;categories&quot;:[1,[[0,&quot;analytics&quot;]]],&quot;privacyUrl&quot;:[0,&quot;https://tracht-digital.de/legal/datenschutz&quot;],&quot;imprintUrl&quot;:[0,&quot;https://tracht-digital.de/legal/impressum&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;ConsentBanner&quot;,&quot;value&quot;:true}" await-children><span style="display:contents"></span><!--astro:end--></astro-island></body></html>
