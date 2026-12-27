@@ -27,3 +27,40 @@ jobs:
       publish_branch: release
       deploy: true
     secrets: inherit
+
+  # About one webhook ping in ten never reaches the host: the runner's connection
+  # to Plesk times out. A second job gets a fresh runner, so it compares the live
+  # build with this commit, pings again if needed and fails if the site stays old.
+  verify:
+    name: Verify the live build
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    env:
+      BUILD_INFO: https://auth.tracht-digital.de/.build-info
+      DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
+    steps:
+      - name: Compare the live commit, ping again if needed
+        run: |
+          is_live() {
+            for _ in $(seq "$1"); do
+              if curl -fsS --max-time 15 "$BUILD_INFO?run=$GITHUB_RUN_ID-$RANDOM" | grep -q "^commit=$GITHUB_SHA"; then
+                echo "Live: $GITHUB_SHA"
+                return 0
+              fi
+              sleep 10
+            done
+            return 1
+          }
+          if is_live 6; then exit 0; fi
+          if [ -z "$DEPLOY_WEBHOOK_URL" ]; then
+            echo "::error::The site is not on $GITHUB_SHA and DEPLOY_WEBHOOK_URL is not set."
+            exit 1
+          fi
+          echo "Not live yet; pinging the host again."
+          curl -sS -o /dev/null -w 'HTTP %{http_code}\n' -X POST -L --post301 --post302 --post303 \
+            --connect-timeout 15 --max-time 60 "$DEPLOY_WEBHOOK_URL" || true
+          if is_live 12; then exit 0; fi
+          echo "::error::The release branch is published, but the site is not on $GITHUB_SHA. Re-run this job or pull in Plesk."
+          exit 1
