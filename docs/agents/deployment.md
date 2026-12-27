@@ -34,7 +34,7 @@ with **PHP disabled** (see `tds-gateway-api/DEPLOY-PLESK.md`), so it must work a
 |---|---|---|
 | `ci.yml` | pull request | gate |
 | `dev.yml` | push to `main` | orphan `dev` branch, demo config, **not deployed** |
-| `release.yml` | manual button | orphan `release` branch + `DEPLOY_WEBHOOK_URL` ping |
+| `release.yml` | push to `main`, or by button | orphan `release` branch + `DEPLOY_WEBHOOK_URL` ping |
 
 - Node 22, `npm install --no-package-lock`.
 - Secrets: `NPM_TOKEN` (Packages install + branch push), `DEPLOY_WEBHOOK_URL` (release only).

@@ -95,7 +95,7 @@ ausgeliefert wird. Details in `AGENTS.md`.
 ## Deploy
 
 `dev.yml` builds every push to `main` → orphan `dev` branch (not deployed). `release.yml`
-is the manual button → orphan `release` branch + deploy webhook. Point
+deploys every push to `main` once its checks pass → orphan `release` branch + deploy webhook. Point
 `auth.tracht-digital.de` at the `release` branch. See `AGENTS.md` for the full recipe and
 the required `tds-auth-api` CORS entry.
 
