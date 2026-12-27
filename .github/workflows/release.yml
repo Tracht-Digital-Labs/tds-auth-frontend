@@ -1,11 +1,14 @@
-name: Release → release branch (manual)
+name: Release → release branch
 
-# Production build, ONLY on the manual Actions button. Builds with the real
-# production config, force-publishes dist/ to the orphan `release` branch, then
-# pings the deploy webhook so the host pulls `release` and goes live. Pipeline
-# body in _build.yml.
+# Production deploy on every push to main (docs-only pushes excepted) and on the
+# manual button. The checks run in the same job before anything is published: if
+# type-check, tests or build fail, the `release` branch and the live site stay as
+# they are. Pipeline body in _build.yml.
 
 on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md', 'docs/**']
   workflow_dispatch:
 
 concurrency:
